@@ -19,8 +19,8 @@ router.post('/tasks',auth,async(req,res)=>{
 
 router.get('/tasks',auth,async(req,res)=>{
     try{
-        const tasks = await Task.find({})
-        res.status(200).send(tasks)
+     await req.user.populate('tasks')
+        res.status(200).send(req.user.tasks)
     }
     catch(e){
         res.status(500).send(e.message)
@@ -29,12 +29,13 @@ router.get('/tasks',auth,async(req,res)=>{
 
 router.get('/tasks/:id',auth,async(req,res)=>{
     try{
-        // const task = await Task.findById(req.params.id)
+       
         const id = req.params.id
         const task = await Task.findOne({_id:id , owner : req.user._id})
         if(!task){
           return  res.status(404).send('the task is not yours')
         }
+        await task.populate('owner')
         res.send(task)
     }
     catch(e){
@@ -42,10 +43,10 @@ router.get('/tasks/:id',auth,async(req,res)=>{
     }
 })
 
-router.patch('/task/:id',auth,async(req,res)=>{
+router.patch('/tasks/:id',auth,async(req,res)=>{
     try{
-        const _id = req.params.id
-        const task = await Task.findByIdAndUpdate({_id},req.body,{
+        const id = req.params.id
+        const task = await Task.findOneAndUpdate({_id:id , owner : req.user._id},req.body,{
             new:true,
             runvalidators:true
         })
@@ -59,9 +60,10 @@ router.patch('/task/:id',auth,async(req,res)=>{
     }
 })
 
-router.delete('/task/:id',auth,async(req,res)=>{
+router.delete('/tasks/:id',auth,async(req,res)=>{
     try{
-        const task = await Task.findByIdAndDelete(req.params.id)
+        const id = req.params.id
+        const task = await Task.findOneAndDelete({_id:id , owner : req.user._id})
         if(!task){
             res.status(404).send('No task is found')
         }

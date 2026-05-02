@@ -1,5 +1,6 @@
 const mongoose = require('mongoose')
- const Task = mongoose.model('Task',{
+ 
+const Task = mongoose.model('Task',{
     title: {
         type: String,
         required: true,
@@ -16,7 +17,8 @@ const mongoose = require('mongoose')
     },
     owner : {
         type : mongoose.Schema.Types.ObjectId,
-        required: true
+        required: true,
+        ref: 'User'
     }
 
  })

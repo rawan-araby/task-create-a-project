@@ -59,6 +59,14 @@ const userSchema = new mongoose.Schema ({
     ]
 
 })
+
+userSchema.virtual('tasks' , 
+    {
+        ref: 'Task',
+        localField: "_id",
+        foreignField: "onwer"
+    }
+)
 userSchema.pre("save" , async function () {
     const user = this 
     console.log(user)
