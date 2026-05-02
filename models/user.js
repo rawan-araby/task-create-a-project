@@ -64,7 +64,7 @@ userSchema.virtual('tasks' ,
     {
         ref: 'Task',
         localField: "_id",
-        foreignField: "onwer"
+        foreignField: "owner"
     }
 )
 userSchema.pre("save" , async function () {

@@ -1,7 +1,7 @@
 const express = require('express')
 const Task = require('../models/task')
 const auth = require ("../middleware/auth")
-const User = require('../models/user')
+const { findByIdAndDelete }  = require('../models/user')
 const router = express.Router()
 
 
